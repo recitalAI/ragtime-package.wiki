@@ -5,6 +5,11 @@
 
 Since JSON format is not the most convenient format to evaluate our result, `ragetime` provide a way to export it in html or spreadsheet
 
+```python
+from ragtime import expe
+expe.export_to_html(...)
+expe.export_to_spreadsheet(...)
+```
 All available export function have some parameters in common:
 - The `json_path` is the generated result commonly found under the directory `FOLDER_ANSWER`.
 - The `template_path` allows you to customize the output. Each function is set with a default template. Since each template is duplicated in each project folder, you can modify it or even create new ones and then provide the path to the new template
@@ -15,7 +20,6 @@ The default HTML export allow to see, per question, the answers per LLM, as well
 
 The HTML export is done with:
 ``` python
-from ragtime import expe
 expe.export_to_html(
     json_path:Path,
     template_path:Path = DEFAULT_HTML_TEMPLATE
@@ -40,7 +44,6 @@ The spreadsheet export allows you to annotate the answers and also to have graph
 
 The spreadsheet export is done with:
 ```python
-from ragtime import expe
 expe.export_to_spreadsheet(
     json_path:Path,
     template_path:Path=DEFAULT_SPREADSHEET_TEMPLATE,
